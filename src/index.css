@@ -1,0 +1,235 @@
+@import url('@fontsource/playfair-display/400.css');
+@import url('@fontsource/playfair-display/500.css');
+@import url('@fontsource/playfair-display/600.css');
+@import url('@fontsource/playfair-display/700.css');
+@import url('@fontsource/inter/400.css');
+@import url('@fontsource/inter/500.css');
+@import url('@fontsource/inter/600.css');
+@import url('@fontsource/inter/700.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* FR LEY Studios Blue Theme */
+    --background: 205 75% 12%;
+    --foreground: 0 0% 98%;
+
+    --card: 205 70% 15%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 205 70% 15%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary - Cyan/Teal accent from logo */
+    --primary: 190 75% 55%;
+    --primary-foreground: 205 75% 10%;
+
+    --secondary: 205 60% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 205 50% 22%;
+    --muted-foreground: 200 30% 65%;
+
+    --accent: 190 75% 55%;
+    --accent-foreground: 205 75% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 205 45% 25%;
+    --input: 205 45% 25%;
+    --ring: 190 75% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens - Updated for blue theme */
+    --gold: 190 75% 55%;
+    --gold-soft: 190 60% 45%;
+    --gold-glow: 190 80% 65%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    /* Gradients - Blue theme */
+    --gradient-gold: linear-gradient(135deg, hsl(190 75% 55%), hsl(200 80% 45%));
+    --gradient-dark: linear-gradient(180deg, hsl(205 70% 15%), hsl(205 75% 12%));
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(205 75% 12% / 0.9) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(205 65% 18%), hsl(205 70% 14%));
+
+    /* Shadows */
+    --shadow-gold: 0 0 40px hsl(190 75% 55% / 0.2);
+    --shadow-card: 0 10px 40px hsl(205 80% 5% / 0.4);
+    --shadow-elevated: 0 20px 60px hsl(205 80% 5% / 0.5);
+
+    /* Sidebar */
+    --sidebar-background: 205 70% 15%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 190 75% 55%;
+    --sidebar-primary-foreground: 205 75% 10%;
+    --sidebar-accent: 205 60% 20%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 205 45% 25%;
+    --sidebar-ring: 190 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Premium button styles */
+  .btn-gold {
+    @apply bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-lg;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-105 hover:shadow-[var(--shadow-gold)];
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-primary text-primary font-semibold px-8 py-3 rounded-lg;
+    @apply transition-all duration-300 ease-out bg-transparent;
+    @apply hover:bg-primary hover:text-primary-foreground hover:scale-105;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-500 ease-out;
+    @apply hover:translate-y-[-8px] hover:shadow-[var(--shadow-elevated)];
+  }
+
+  /* Text gradient */
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  /* Glow effect */
+  .glow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  /* Underline animation for links */
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute w-full h-[2px] bottom-0 left-0 bg-primary;
+    @apply origin-bottom-right transition-transform duration-300 ease-out;
+    transform: scaleX(0);
+  }
+
+  .link-underline:hover::after {
+    @apply origin-bottom-left;
+    transform: scaleX(1);
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Image overlay */
+  .image-overlay {
+    @apply relative overflow-hidden;
+  }
+
+  .image-overlay::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent z-10;
+    @apply transition-opacity duration-300;
+  }
+
+  .image-overlay:hover::before {
+    @apply opacity-60;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(45 100% 50% / 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+}
